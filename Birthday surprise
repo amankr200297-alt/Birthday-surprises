@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 Birthday Surprise 🎂</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .screen {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .active { display: flex; }
+
+    /* Countdown */
+    #countdown h1 { font-size: 3rem; margin-bottom: 10px; }
+    #timer { font-size: 4rem; font-weight: bold; }
+
+    /* Crack animation */
+    .crack {
+      position: fixed;
+      inset: 0;
+      background: url('https://i.imgur.com/7qIhG9Z.png') center/cover no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      animation: crackAnim 2s forwards;
+    }
+    @keyframes crackAnim {
+      0% { opacity: 0; }
+      100% { opacity: 0.6; }
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      max-width: 900px;
+      width: 100%;
+      margin: 20px 0;
+    }
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.4s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Wishes */
+    .wish {
+      max-width: 800px;
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      margin-top: 20px;
+    }
+
+    /* Cake */
+    .cake {
+      font-size: 6rem;
+      animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Gift */
+    .gift {
+      margin-top: 30px;
+      padding: 20px 30px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      border-radius: 30px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Countdown Screen -->
+  <div id="countdown" class="screen active">
+    <h1>Something special is coming… 💖</h1>
+    <div id="timer">60</div>
+    <p>Wait for 1 minute 🎶</p>
+  </div>
+
+  <!-- Surprise Screen -->
+  <div id="surprise" class="screen">
+    <div class="crack"></div>
+    <h1>🎉 Happy Birthday My Love 🎉</h1>
+
+    <div class="gallery">
+      <!-- Replace image links with your own photos -->
+      <img src="https://placehold.co/400x400?text=Us+1" />
+      <img src="https://placehold.co/400x400?text=Us+2" />
+      <img src="https://placehold.co/400x400?text=Us+3" />
+      <img src="https://placehold.co/400x400?text=Us+4" />
+    </div>
+
+    <div class="wish">
+      <p>
+        On this special day, I just want to tell you how grateful I am to have you in my life. 💕<br><br>
+        You are my smile, my strength, my happiness. May your life be filled with success, love, and endless joy.
+      </p>
+    </div>
+
+    <div class="cake">🎂</div>
+    <p>Make a wish and cut the cake 🕯️</p>
+
+    <div class="gift" onclick="alert('🎁 Your gift: A lifetime of love, support, and endless memories together ❤️')">
+      🎁 Tap to open your gift
+    </div>
+  </div>
+
+  <script>
+    let time = 60;
+    const timerEl = document.getElementById('timer');
+    const countdownScreen = document.getElementById('countdown');
+    const surpriseScreen = document.getElementById('surprise');
+
+    const interval = setInterval(() => {
+      time--;
+      timerEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(interval);
+        countdownScreen.classList.remove('active');
+        surpriseScreen.classList.add('active');
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
